@@ -2,7 +2,7 @@ from fastapi import APIRouter, FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import get_impostazioni
-from app.routers import auth, budget, categorie, importazioni, impostazioni, movimenti, obiettivi, regole, report
+from app.routers import auth, budget, categorie, importazioni, impostazioni, movimenti, obiettivi, regole, report, token
 
 
 def crea_app() -> FastAPI:
@@ -18,7 +18,7 @@ def crea_app() -> FastAPI:
     def salute() -> str:
         return "ok"
 
-    for r in (auth, movimenti, importazioni, categorie, budget, obiettivi, impostazioni, regole, report):
+    for r in (auth, movimenti, importazioni, categorie, budget, obiettivi, impostazioni, regole, report, token):
         api.include_router(r.router)
     app.include_router(api)
     return app

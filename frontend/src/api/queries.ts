@@ -20,6 +20,7 @@ export const chiavi = {
   reportCategorie: (da: string, a: string) => ["report-categorie", da, a],
   settimana: ["settimana"],
   mesi: ["mesi"],
+  token: ["token"],
 } as const;
 
 // Cosa tocca ogni modifica: invalidiamo il prefisso, quindi ["report"] copre ogni mese.
@@ -31,6 +32,7 @@ const INVALIDA = {
   impostazioni: ["impostazioni", "report", "settimana"],
   regole: ["regole"],
   importazioni: ["importazioni", "report", "movimenti", "mesi", "andamento", "settimana", "report-categorie"],
+  token: ["token"],
 } as const;
 export type Ambito = keyof typeof INVALIDA;
 
@@ -87,6 +89,10 @@ export const useImpostazioni = () =>
 
 export const useRegole = () =>
   useQuery({ queryKey: chiavi.regole, queryFn: () => dati(api.GET("/api/regole")) });
+
+export const useToken = () =>
+  useQuery({ queryKey: chiavi.token, queryFn: () => dati(api.GET("/api/token")) });
+export const creaToken = () => dati(api.POST("/api/token"));
 
 export const useImportazioni = () =>
   useQuery({ queryKey: chiavi.importazioni, queryFn: () => dati(api.GET("/api/importazioni")) });
