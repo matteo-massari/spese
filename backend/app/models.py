@@ -86,3 +86,11 @@ class Regola(Base):
     pattern: Mapped[str] = mapped_column(Text)
     categoria: Mapped[str] = mapped_column(ForeignKey("app.categorie.nome", onupdate="CASCADE"))
     priorita: Mapped[int] = mapped_column(default=100)
+
+
+class TokenApi(Base):
+    """Riga unica (id=1): hash sha256 del token per il chatbot. Il token in chiaro non si salva mai."""
+    __tablename__ = "token_api"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    hash: Mapped[str] = mapped_column(Text)
+    creato_il: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

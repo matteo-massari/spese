@@ -9,7 +9,7 @@ class Impostazioni(BaseSettings):
     db_url: str
     db_analytics_url: str
     password_hash: str
-    api_token_hash: str
+    api_token_hash: str | None = None  # vale solo finché non si crea un token dalle Impostazioni
     secret_key: str
     cookie_secure: bool = True
 

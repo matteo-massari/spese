@@ -38,7 +38,6 @@ npm run tipi       # rigenera src/api/schema.d.ts dall'OpenAPI del backend
 
 1. `cp .env.example .env` e compila i valori:
    - `SPESE_PASSWORD_HASH`: `python -c "import getpass; from werkzeug.security import generate_password_hash as h; print(h(getpass.getpass()))"` (in `.env` tra apici singoli);
-   - `SPESE_API_TOKEN_HASH`: `python3 -c "import secrets,hashlib; t=secrets.token_urlsafe(32); print(t); print(hashlib.sha256(t.encode()).hexdigest())"` — la prima riga è il token da dare al chatbot (`Authorization: Bearer ...`), la seconda va nel file;
    - `SPESE_SECRET_KEY`: `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`;
    - aggiungi `POSTGRES_PASSWORD`, `SPESE_APP_PASSWORD`, `SPESE_ANALYTICS_PASSWORD` per il container Postgres
      e usa le stesse password negli URL `SPESE_DB_URL` / `SPESE_DB_ANALYTICS_URL`.
@@ -54,7 +53,10 @@ Per usare un Postgres che hai già, salta il servizio `db`: crea i due utenti e 
 ## API per il chatbot
 
 Documentazione OpenAPI su `/api/docs`. Un chatbot può inserire movimenti con
-`POST /api/movimenti` e `Authorization: Bearer <token>`; i movimenti già presenti vengono saltati.
+`POST /api/movimenti` e `Authorization: Bearer <token>`; i movimenti già presenti vengono saltati e la
+categoria, se manca, la decidono le regole esercenti. Il token si crea da **Impostazioni → Token per
+Claude**: si vede una volta sola (l'app ne salva solo l'hash) e crearne uno nuovo disattiva il vecchio.
+Con il token si possono caricare movimenti, non ricreare il token.
 
 ## CI
 

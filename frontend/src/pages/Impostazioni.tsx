@@ -6,10 +6,11 @@ import { Categorie } from "../components/impostazioni/Categorie";
 import { Obiettivo } from "../components/impostazioni/Obiettivo";
 import { Regole } from "../components/impostazioni/Regole";
 import { Sessione } from "../components/impostazioni/Sessione";
+import { Token } from "../components/impostazioni/Token";
 
 const INDICE = [
   ["obiettivo", "Obiettivo"], ["budget", "Budget"], ["categorie", "Categorie"], ["regole", "Regole"],
-  ["abitudini", "Abitudini"], ["aspetto", "Aspetto"], ["sessione", "Sessione"],
+  ["abitudini", "Abitudini"], ["aspetto", "Aspetto"], ["token", "Token per Claude"], ["sessione", "Sessione"],
 ];
 
 export function Impostazioni() {
@@ -34,6 +35,7 @@ export function Impostazioni() {
           <Regole />
           <Abitudini />
           <Aspetto />
+          <Token />
           <Sessione />
         </div>
       </div>
