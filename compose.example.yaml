@@ -1,0 +1,30 @@
+# Esempio minimo di produzione: Postgres + API + web (nginx serve il frontend e passa /api all'API).
+# cp compose.example.yaml compose.yaml && cp .env.example .env, compila .env, poi: docker compose up -d --build
+# Esporre la porta 8080 su internet solo dietro un'autenticazione davanti (es. Cloudflare Access).
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Imposta POSTGRES_PASSWORD}
+      SPESE_APP_PASSWORD: ${SPESE_APP_PASSWORD:?Imposta SPESE_APP_PASSWORD}
+      SPESE_ANALYTICS_PASSWORD: ${SPESE_ANALYTICS_PASSWORD:?Imposta SPESE_ANALYTICS_PASSWORD}
+    volumes:
+      - ./backend/db/init:/docker-entrypoint-initdb.d:ro  # crea utenti e database al primo avvio
+      - dati:/var/lib/postgresql/data
+
+  spese-api:  # nome fisso: nginx.conf lo cerca così
+    build: backend
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env
+
+  spese-web:
+    build: frontend
+    restart: unless-stopped
+    depends_on: [spese-api]
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  dati:

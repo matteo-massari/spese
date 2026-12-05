@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+data/
+.env
+# dati bancari personali: restano fuori da git
+movimenti*.csv
+import-*.csv
+.superpowers/
+backend/.venv/
+*.egg-info/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

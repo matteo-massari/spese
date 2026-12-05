@@ -1,0 +1,29 @@
+[project]
+name = "spese-backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.121,<0.200",
+    "uvicorn>=0.30,<1",
+    "sqlalchemy>=2.1,<2.2",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.13,<2",
+    "pydantic>=2.8,<3",
+    "pydantic-settings>=2.4,<3",
+    "werkzeug>=3.0,<4",
+    "itsdangerous>=2.2,<3",
+    "python-multipart>=0.0.9,<1",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient`:UserWarning",
+    "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning",
+]

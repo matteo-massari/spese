@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Token del sistema di design. I componenti usano SOLO queste utility:
+  superfici  bg-fondo, bg-superficie, bg-incavo, border-linea
+  testo      text-testo, text-testo-2, text-testo-3
+  accento    bg-accento, text-accento, text-su-accento, bg-accento-tenue
+  pericolo   bg-rosso + text-su-rosso
+  stato      verde / arancio / rosso / ok (text-*, bg-*, bg-*-tenue)
+*/
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #fdfdfe;
+  --incavo: #eceef2;
+  --linea: #e2e5ea;
+  --testo: #15181d;
+  --testo-2: #535a66;
+  --testo-3: #5d6471;
+  --accento: #2f54d6;
+  --accento-tenue: #e8edfc;
+  --su-accento: #fbfcff;
+  --verde: #13733a;
+  --verde-tenue: #e3f4e8;
+  --arancio: #a14a07;
+  --arancio-tenue: #fcefdc;
+  --rosso: #c42b2b;
+  --rosso-tenue: #fbe6e5;
+  --su-rosso: #fdfdfe;
+  --ok: #52607a;
+  --ok-tenue: #e9ecf2;
+  --ombra: 220 30% 20%;
+  color-scheme: light;
+}
+
+.dark {
+  --fondo: #0e1013;
+  --superficie: #16191e;
+  --incavo: #1e2228;
+  --linea: #262b33;
+  --testo: #eceef1;
+  --testo-2: #a3aab5;
+  --testo-3: #868d99;
+  --accento: #7d97ff;
+  --accento-tenue: #1b2340;
+  --su-accento: #0c1022;
+  --verde: #4ade80;
+  --verde-tenue: #12261a;
+  --arancio: #f5a524;
+  --arancio-tenue: #2b1f0c;
+  --rosso: #f87171;
+  --rosso-tenue: #2c1414;
+  --su-rosso: #1a0b0b;
+  --ok: #a3b1c9;
+  --ok-tenue: #1f242d;
+  --ombra: 220 40% 2%;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-incavo: var(--incavo);
+  --color-linea: var(--linea);
+  --color-testo: var(--testo);
+  --color-testo-2: var(--testo-2);
+  --color-testo-3: var(--testo-3);
+  --color-accento: var(--accento);
+  --color-accento-tenue: var(--accento-tenue);
+  --color-su-accento: var(--su-accento);
+  --color-verde: var(--verde);
+  --color-verde-tenue: var(--verde-tenue);
+  --color-arancio: var(--arancio);
+  --color-arancio-tenue: var(--arancio-tenue);
+  --color-rosso: var(--rosso);
+  --color-rosso-tenue: var(--rosso-tenue);
+  --color-su-rosso: var(--su-rosso);
+  --color-ok: var(--ok);
+  --color-ok-tenue: var(--ok-tenue);
+  --shadow-morbida: 0 1px 2px hsl(var(--ombra) / 0.06), 0 8px 24px -12px hsl(var(--ombra) / 0.18);
+  --shadow-alta: 0 2px 6px hsl(var(--ombra) / 0.08), 0 24px 48px -16px hsl(var(--ombra) / 0.32);
+  --ease-morbido: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-fondo text-testo font-sans antialiased;
+    font-feature-settings: "ss01";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accento;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes sali {
+  from { transform: translateY(16px); opacity: 0; }
+}
+@keyframes dissolvi {
+  from { opacity: 0; }
+}
